@@ -16,7 +16,7 @@
     body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
     a{-webkit-tap-highlight-color:transparent}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
     header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .logo{font-size:25px;font-weight:950;letter-spacing:3px;color:var(--ink);text-decoration:none}
+    .logo{display:flex;align-items:center;width:190px;height:72px;text-decoration:none}.logo img{display:block;width:100%;height:auto;object-fit:contain}
     .top-note{font-size:13px;color:var(--muted);font-weight:650}
     .hero{display:grid;grid-template-columns:.88fr 1.12fr;gap:30px;align-items:center;padding:66px 0 76px;min-height:600px}
     .eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;color:#b9662b;font-size:12px;font-weight:850;letter-spacing:1.35px}
@@ -57,7 +57,7 @@
 </head>
 <body>
   <div class="wrap">
-    <header><a class="logo" href="#" aria-label="Routa ana sayfa">ROUTA</a><div class="top-note">Android için ada kurma ve lojistik oyunu</div></header>
+    <header><a class="logo" href="#" aria-label="Routa ana sayfa"><img id="routa-logo" alt="Routa" /></a><div class="top-note">Android için ada kurma ve lojistik oyunu</div></header>
     <main>
       <section class="hero">
         <div class="hero-copy">
@@ -130,5 +130,17 @@
     </main>
     <footer><span>© Routa · BenderEdge</span><a href="mailto:benderedge.app@gmail.com">Destek için e-posta gönder</a></footer>
   </div>
+<script>
+(async()=>{
+  try {
+    const response = await fetch('./routa-logo.webp.b64');
+    if (!response.ok) throw new Error('Logo yüklenemedi');
+    const encoded = (await response.text()).trim();
+    document.getElementById('routa-logo').src = 'data:image/webp;base64,' + encoded;
+  } catch (error) {
+    console.error('Routa logo:', error);
+  }
+})();
+</script>
 </body>
 </html>
